@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - ANPR Console{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="eyebrow">Overview</div>
+  <h1>Welcome, {{ current_user.username }}</h1>
+  <p>Capture or upload a plate image, and it'll show up here.</p>
+</div>
+
+<div class="stat-row">
+  <div class="stat-card">
+    <div class="num">{{ total }}</div>
+    <div class="label">Plates recognized</div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:1.5rem;">
+  <h3>Quick actions</h3>
+  <div style="display:flex; gap:0.6rem; margin-top:0.8rem;">
+    <a href="{{ url_for('main.capture') }}" class="btn btn-primary" style="width:auto;">Capture / Upload</a>
+    <a href="{{ url_for('main.history') }}" class="btn btn-secondary">View history</a>
+  </div>
+</div>
+
+<h3 style="margin-bottom:0.8rem;">Recent recognitions</h3>
+{% if recent %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Plate</th><th>Source</th><th>When</th></tr>
+    </thead>
+    <tbody>
+      {% for r in recent %}
+      <tr>
+        <td><span class="plate-chip"><span class="ind-badge">IND</span><span class="plate-text">{{ r.plate_number }}</span></span></td>
+        <td><span class="badge badge-{{ r.source_type }}">{{ r.source_type }}</span></td>
+        <td class="muted">{{ r.created_at.strftime('%d %b %Y, %H:%M') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="table-wrap">
+  <div class="empty-state">
+    <div class="icon">&#128247;</div>
+    Nothing recognized yet. Head to Capture / Upload to get started.
+  </div>
+</div>
+{% endif %}
+{% endblock %}

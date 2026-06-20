@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}All Records - ANPR Console{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="eyebrow">Admin</div>
+  <h1>All recognized plates</h1>
+  <p>Every record across every user.</p>
+</div>
+
+{% if records %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Plate</th><th>User</th><th>Source</th><th>When</th><th>Image</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for r in records %}
+      <tr>
+        <td><span class="plate-chip"><span class="ind-badge">IND</span><span class="plate-text">{{ r.plate_number }}</span></span></td>
+        <td>{{ r.user.username }}</td>
+        <td><span class="badge badge-{{ r.source_type }}">{{ r.source_type }}</span></td>
+        <td class="muted">{{ r.created_at.strftime('%d %b %Y, %H:%M') }}</td>
+        <td>
+          {% if r.annotated_image %}
+          <a href="{{ url_for('static', filename='uploads/' ~ r.annotated_image) }}" target="_blank">View</a>
+          {% endif %}
+        </td>
+        <td>
+          <form method="POST" action="{{ url_for('admin.delete_record', record_id=r.id) }}" onsubmit="return confirm('Delete this record?');">
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="table-wrap">
+  <div class="empty-state">No records yet.</div>
+</div>
+{% endif %}
+{% endblock %}

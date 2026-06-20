@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}History - ANPR Console{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="eyebrow">Records</div>
+  <h1>Your history</h1>
+  <p>Every plate you've recognized, most recent first.</p>
+</div>
+
+{% if records %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Plate</th><th>Source</th><th>Captured</th><th>Image</th></tr>
+    </thead>
+    <tbody>
+      {% for r in records %}
+      <tr>
+        <td><span class="plate-chip"><span class="ind-badge">IND</span><span class="plate-text">{{ r.plate_number }}</span></span></td>
+        <td><span class="badge badge-{{ r.source_type }}">{{ r.source_type }}</span></td>
+        <td class="muted">{{ r.created_at.strftime('%d %b %Y, %H:%M') }}</td>
+        <td>
+          {% if r.annotated_image %}
+          <a href="{{ url_for('static', filename='uploads/' ~ r.annotated_image) }}" target="_blank">View</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="table-wrap">
+  <div class="empty-state">
+    <div class="icon">&#128247;</div>
+    No records yet. <a href="{{ url_for('main.capture') }}">Capture your first plate</a>.
+  </div>
+</div>
+{% endif %}
+{% endblock %}

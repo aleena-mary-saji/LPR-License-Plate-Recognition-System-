@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Admin Overview - ANPR Console{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="eyebrow">Admin</div>
+  <h1>System overview</h1>
+</div>
+
+<div class="stat-row">
+  <div class="stat-card">
+    <div class="num">{{ user_count }}</div>
+    <div class="label">Registered users</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">{{ record_count }}</div>
+    <div class="label">Plates recognized</div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:1.5rem;">
+  <h3>Manage</h3>
+  <div style="display:flex; gap:0.6rem; margin-top:0.8rem;">
+    <a href="{{ url_for('admin.users') }}" class="btn btn-secondary">Manage users</a>
+    <a href="{{ url_for('admin.records') }}" class="btn btn-secondary">View all records</a>
+  </div>
+</div>
+
+<h3 style="margin-bottom:0.8rem;">Latest activity</h3>
+{% if recent_records %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Plate</th><th>User</th><th>Source</th><th>When</th></tr>
+    </thead>
+    <tbody>
+      {% for r in recent_records %}
+      <tr>
+        <td><span class="plate-chip"><span class="ind-badge">IND</span><span class="plate-text">{{ r.plate_number }}</span></span></td>
+        <td>{{ r.user.username }}</td>
+        <td><span class="badge badge-{{ r.source_type }}">{{ r.source_type }}</span></td>
+        <td class="muted">{{ r.created_at.strftime('%d %b %Y, %H:%M') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="table-wrap">
+  <div class="empty-state">No activity yet.</div>
+</div>
+{% endif %}
+{% endblock %}

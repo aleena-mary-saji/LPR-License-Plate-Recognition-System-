@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Result - ANPR Console{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="eyebrow">Detection result</div>
+  <h1>Here's what was recognized</h1>
+</div>
+
+<div class="card">
+  <img src="{{ url_for('static', filename='uploads/' ~ annotated_image) }}" class="result-image" alt="Annotated detection result">
+
+  {% if records %}
+  <h3>Recognized plate{{ 's' if records|length > 1 }}</h3>
+  <div class="result-plates">
+    {% for r in records %}
+    <span class="plate-chip lg"><span class="ind-badge">IND</span><span class="plate-text">{{ r.plate_number }}</span></span>
+    {% endfor %}
+  </div>
+  <p style="color: var(--good);">Saved to your history.</p>
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">&#10067;</div>
+    A plate region was detected but the text wasn't readable, or no plate was found at all.
+    Try a clearer, well-lit, head-on shot.
+  </div>
+  {% endif %}
+
+  <div style="display:flex; gap:0.6rem; margin-top:1rem;">
+    <a href="{{ url_for('main.capture') }}" class="btn btn-primary" style="width:auto;">Capture another</a>
+    <a href="{{ url_for('main.history') }}" class="btn btn-secondary">View history</a>
+  </div>
+</div>
+{% endblock %}
